@@ -34,6 +34,36 @@ Window
 ```
 ![image](https://user-images.githubusercontent.com/8243326/55699441-7a99ab80-59fd-11e9-9633-21b4d678aeb8.png)
 
-3、小心覆盖全局变量（reference：[JavaScript深入之从ECMAScript规范解读this #7](https://github.com/mqyqingfeng/Blog/issues/7#issuecomment-302293360)）
+3、GetValue(lref)使得this变为全局（reference：[JavaScript深入之从ECMAScript规范解读this #7](https://github.com/mqyqingfeng/Blog/issues/7)）
+
+```js
+var value = 1;
+var foo = {
+  value: 2,
+  bar: function () {
+    return this.value;
+  }
+}
+//示例1
+console.log(foo.bar());
+//示例2
+console.log((foo.bar)());
+//示例3
+console.log((foo.bar = foo.bar)());
+//示例4
+console.log((false || foo.bar)());
+//示例5
+console.log((foo.bar, foo.bar)());
+```
+
+output：
+```
+2
+2
+1
+1
+```
+
+4、小心覆盖全局变量（reference：[JavaScript深入之从ECMAScript规范解读this #7](https://github.com/mqyqingfeng/Blog/issues/7#issuecomment-302293360)）
 
 ![image](https://user-images.githubusercontent.com/8243326/55699541-d106ea00-59fd-11e9-8dbd-c8c5225f0327.png)
